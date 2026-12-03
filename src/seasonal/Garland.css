@@ -1,0 +1,79 @@
+/* ============================================
+   GARLAND — fairy lights under the navbar
+   Sits just below the navbar (1000) so it reads as hanging from it,
+   and the mobile menu (inside the navbar) still drops over it.
+   ============================================ */
+
+.garland {
+  --bulb-warm: #fff1cf;
+  --bulb-brass: #f3c86a;
+  --bulb-berry: #e0473c;
+
+  position: fixed;
+  top: calc(var(--nav-h) - 3px);
+  left: 0;
+  z-index: 999;
+  display: block;
+  pointer-events: none;
+  overflow: visible;
+  animation: garland-in 900ms cubic-bezier(0.16, 1, 0.3, 1) 300ms backwards;
+}
+
+@media (max-width: 768px) {
+  .garland {
+    top: 63px; /* mobile navbar is 66px */
+  }
+}
+
+.garland-wire {
+  fill: none;
+  stroke: #0b2e12; /* --green-dark */
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+
+.garland-cap {
+  fill: #2a2210;
+}
+
+.garland-stop-warm { stop-color: var(--bulb-warm); }
+.garland-stop-brass { stop-color: var(--bulb-brass); }
+.garland-stop-berry { stop-color: var(--bulb-berry); }
+
+.garland-bulb--warm .garland-body { fill: var(--bulb-warm); }
+.garland-bulb--brass .garland-body { fill: var(--bulb-brass); }
+.garland-bulb--berry .garland-body { fill: var(--bulb-berry); }
+
+.garland-shine {
+  fill: #fff;
+  opacity: 0.55;
+}
+
+.garland-glow,
+.garland-body {
+  animation: garland-twinkle var(--dur, 3s) ease-in-out var(--delay, 0s) infinite alternate;
+}
+
+.garland-glow {
+  mix-blend-mode: screen;
+}
+
+@keyframes garland-twinkle {
+  0%   { opacity: 1; }
+  55%  { opacity: 0.9; }
+  100% { opacity: 0.42; }
+}
+
+@keyframes garland-in {
+  from {
+    transform: translateY(-8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .garland,
+  .garland-glow,
+  .garland-body {
+    animation: none;
+  }
+}

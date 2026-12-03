@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import './App.css'
+import FestiveSeason from './seasonal/FestiveSeason.jsx'
 
 /* ============================================
    DATA
@@ -257,6 +258,7 @@ function App() {
 
   return (
     <>
+      <FestiveSeason />
       <Navbar />
 
       {/* ── HERO ── */}
