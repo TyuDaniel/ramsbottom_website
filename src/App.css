@@ -240,6 +240,38 @@
   filter: drop-shadow(0 4px 24px rgba(0, 0, 0, 0.6));
 }
 
+/* December: the Christmas lockup (wreath + script + dangling lights).
+   Sized so the "Ramsbottom" script renders at the same size as the everyday
+   logo's (~380px on desktop). The artwork's own bow and lights already fill
+   the space beneath the script, so the tagline sits just under the lockup.
+   Centred on the viewport (margin-left 50% + translate -50%) so it can be
+   wider than the padded hero column on phones. */
+.hero-text-logo.hero-text-logo--festive {
+  width: min(800px, 80vw);
+  max-width: none;
+  height: auto;
+  /* Negative bottom margin: the last ~30px of the image is just the thin
+     wire tails of the lights (right of the tagline), so the tagline can
+     tuck up under the bow. */
+  margin: calc(var(--nav-h) + 7.5vh) 0 -1.25rem 50%;
+  translate: -50% 0;
+}
+
+/* Short laptop screens (e.g. 1280x720): less push-down so the tagline
+   keeps clear of the scroll arrow. */
+@media (min-width: 769px) and (max-height: 800px) {
+  .hero-text-logo.hero-text-logo--festive {
+    margin-top: calc(var(--nav-h) + 2vh);
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-text-logo.hero-text-logo--festive {
+    width: min(460px, calc(100vw - 16px));
+    margin: 0 0 var(--sp-sm) 50%; /* mobile hero is bottom-anchored */
+  }
+}
+
 .hero-tagline {
   font-family: var(--font-display);
   font-size: 1.4rem;

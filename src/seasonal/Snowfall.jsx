@@ -8,32 +8,14 @@ import './Snowfall.css'
    - A few flakes catch the light and glint brass-gold, like the bar fixtures
    - Scrolling pushes the flakes with parallax, so the layer feels deep
    - Flake count scales with screen size; pauses with the tab
-   - Off by default for prefers-reduced-motion; a toggle lets anyone switch
+   - Skipped entirely for visitors who prefer reduced motion
    ============================================ */
-
-const STORAGE_KEY = `ramsbottom-snow-${new Date().getFullYear()}`
-const FADE_MS = 700
 
 const SNOW_RGB = '255, 248, 236'   // warm white, sits with the cream text
 const GLINT_RGB = '243, 200, 106'  // brass, a touch lighter than --gold
 
-function readPreference() {
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY)
-    if (saved === 'on') return true
-    if (saved === 'off') return false
-  } catch {
-    /* storage blocked — fall back to the motion preference */
-  }
-  return !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-}
-
-function savePreference(on) {
-  try {
-    localStorage.setItem(STORAGE_KEY, on ? 'on' : 'off')
-  } catch {
-    /* fine — the choice just won't be remembered */
-  }
+function prefersReducedMotion() {
+  return !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
 }
 
 /* ── Sprites (drawn once, stamped many times) ── */
@@ -163,20 +145,12 @@ function flakeCountFor(w, h) {
 /* ── Component ── */
 
 export default function Snowfall() {
-  const [enabled, setEnabled] = useState(readPreference)
-  const [mounted, setMounted] = useState(enabled) // canvas outlives `enabled` for the fade-out
+  const [enabled] = useState(() => !prefersReducedMotion())
   const canvasRef = useRef(null)
-
-  // After switching off, let the fade finish before tearing the canvas down.
-  useEffect(() => {
-    if (enabled || !mounted) return
-    const t = setTimeout(() => setMounted(false), FADE_MS)
-    return () => clearTimeout(t)
-  }, [enabled, mounted])
 
   // The render loop.
   useEffect(() => {
-    if (!mounted) return
+    if (!enabled) return
     const canvas = canvasRef.current
     const ctx = canvas?.getContext('2d')
     if (!ctx) return
@@ -302,42 +276,9 @@ export default function Snowfall() {
       window.removeEventListener('scroll', onScroll)
       document.removeEventListener('visibilitychange', onVisibility)
     }
-  }, [mounted])
+  }, [enabled])
 
-  const toggle = () => {
-    const next = !enabled
-    savePreference(next)
-    if (next) setMounted(true)
-    setEnabled(next)
-  }
+  if (!enabled) return null
 
-  return (
-    <>
-      {mounted && (
-        <canvas
-          ref={canvasRef}
-          className={`snowfall${enabled ? '' : ' is-leaving'}`}
-          aria-hidden="true"
-        />
-      )}
-      <button
-        type="button"
-        className={`snow-toggle${enabled ? ' is-on' : ''}`}
-        onClick={toggle}
-        aria-pressed={enabled}
-        aria-label={enabled ? 'Turn the snow off' : 'Let it snow'}
-        title={enabled ? 'Turn the snow off' : 'Let it snow'}
-      >
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <g className="snow-toggle-flake">
-            <path d="M12 2v20M3.34 7l17.32 10M3.34 17l17.32-10" />
-            <path d="M9.5 3.5 12 6l2.5-2.5M9.5 20.5 12 18l2.5 2.5" />
-            <path d="M3.6 10.2 6.8 9.3l-.9-3.4M20.4 13.8l-3.2.9.9 3.4" />
-            <path d="M5.9 18.1l.9-3.4-3.2-.9M18.1 5.9l-.9 3.4 3.2.9" />
-          </g>
-          <path className="snow-toggle-slash" d="M4 4l16 16" />
-        </svg>
-      </button>
-    </>
-  )
+  return <canvas ref={canvasRef} className="snowfall" aria-hidden="true" />
 }

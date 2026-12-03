@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import './App.css'
 import FestiveSeason from './seasonal/FestiveSeason.jsx'
+import { useFestiveSeason } from './seasonal/useFestiveSeason.js'
 
 /* ============================================
    DATA
@@ -195,6 +196,7 @@ function Navbar() {
 
 function App() {
   useGlobalReveal()
+  const festive = useFestiveSeason()
 
   const [lightbox, setLightbox] = useState(null)
   const [teamExpanded, setTeamExpanded] = useState(false)
@@ -258,7 +260,7 @@ function App() {
 
   return (
     <>
-      <FestiveSeason />
+      <FestiveSeason active={festive} />
       <Navbar />
 
       {/* ── HERO ── */}
@@ -268,7 +270,18 @@ function App() {
         </video>
         <div className="hero-overlay"></div>
         <div className="hero-content">
-          <img src="/media/brand/logo-text-transparent.webp" alt="Ramsbottom's" className="hero-text-logo" />
+          {festive ? (
+            <img
+              src="/media/brand/logo-text-christmas.webp"
+              alt="Ramsbottom's & Sons, Portlaoise, dressed for Christmas"
+              className="hero-text-logo hero-text-logo--festive"
+              width="1280"
+              height="578"
+              fetchPriority="high"
+            />
+          ) : (
+            <img src="/media/brand/logo-text-transparent.webp" alt="Ramsbottom's" className="hero-text-logo" />
+          )}
           <p className="hero-tagline">A warm welcome awaits in the heart of Laois</p>
         </div>
         <div className="hero-scroll" onClick={() => scrollTo('about')}>
