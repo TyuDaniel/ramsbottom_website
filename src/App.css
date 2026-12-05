@@ -234,6 +234,11 @@
   animation: heroIn 1.6s ease forwards;
 }
 
+/* The logo is the page's <h1>; the wrapper adds no box of its own. */
+.hero-title {
+  display: contents;
+}
+
 .hero-text-logo {
   max-width: 500px;
   margin: 0 auto var(--sp-lg);
@@ -1035,6 +1040,16 @@
   font-size: 0.9rem;
   line-height: 1.4;
   margin: 0;
+}
+
+.contact-map-phone {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.contact-map-phone:hover {
+  color: var(--gold);
 }
 
 

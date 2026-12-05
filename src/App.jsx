@@ -270,18 +270,20 @@ function App() {
         </video>
         <div className="hero-overlay"></div>
         <div className="hero-content">
+          <h1 className="hero-title">
           {festive ? (
             <img
               src="/media/brand/logo-text-christmas.webp"
-              alt="Ramsbottom's & Sons, Portlaoise, dressed for Christmas"
+              alt="Ramsbottom's Pub, Portlaoise, dressed for Christmas"
               className="hero-text-logo hero-text-logo--festive"
               width="1280"
               height="578"
               fetchPriority="high"
             />
           ) : (
-            <img src="/media/brand/logo-text-transparent.webp" alt="Ramsbottom's" className="hero-text-logo" />
+            <img src="/media/brand/logo-text-transparent.webp" alt="Ramsbottom's Pub, Portlaoise" className="hero-text-logo" />
           )}
+          </h1>
           <p className="hero-tagline">A warm welcome awaits in the heart of Laois</p>
         </div>
         <div className="hero-scroll" onClick={() => scrollTo('about')}>
@@ -308,7 +310,7 @@ function App() {
             </p>
           </div>
           <div className="about-image reveal reveal-delay-2">
-            <img src="/media/story/pub-black-and-white.webp" alt="Ramsbottom's Pub" />
+            <img src="/media/story/pub-black-and-white.webp" alt="Ramsbottom's Pub on Main Street, Portlaoise, in an old black and white photograph" />
           </div>
         </div>
       </section>
@@ -317,7 +319,7 @@ function App() {
       <section className="history-section" id="history">
         <div className="history-grid">
           <div className="history-image reveal reveal-delay-1">
-            <img src="/media/story/anne-jack.webp" alt="Ramsbottom's history" />
+            <img src="/media/story/anne-jack.webp" alt="Ann and Jack of Ramsbottom's Pub, Portlaoise" />
           </div>
           <div className="history-text">
             <h2 className="section-title reveal">Our <span className="gold">History</span></h2>
@@ -348,7 +350,7 @@ function App() {
             {teamMembers.slice(0, 3).map((m, i) => (
               <div key={m.name} className={`team-card reveal reveal-delay-${i + 1}`}>
                 <div className="team-card-image-wrapper">
-                  <img src={m.image} alt={m.name} className="team-card-image" loading="lazy" decoding="async" />
+                  <img src={m.image} alt={`${m.name}, Ramsbottom's Pub team`} className="team-card-image" loading="lazy" decoding="async" />
                 </div>
                 <div className="team-card-info">
                   <h3 className="team-card-name">{m.name}</h3>
@@ -361,7 +363,7 @@ function App() {
             {teamMembers.slice(3).map((m, i) => (
               <div key={m.name} className={`team-card reveal reveal-delay-${i + 1}`}>
                 <div className="team-card-image-wrapper">
-                  <img src={m.image} alt={m.name} className="team-card-image" loading="lazy" decoding="async" />
+                  <img src={m.image} alt={`${m.name}, Ramsbottom's Pub team`} className="team-card-image" loading="lazy" decoding="async" />
                 </div>
                 <div className="team-card-info">
                   <h3 className="team-card-name">{m.name}</h3>
@@ -375,7 +377,7 @@ function App() {
           {teamMembers.map((m, i) => (
             <div key={m.name} className={`team-card${i >= 3 ? ' mobile-hidden' : ''} reveal reveal-delay-${(i % 5) + 1}`}>
               <div className="team-card-image-wrapper">
-                <img src={m.image} alt={m.name} className="team-card-image" loading="lazy" decoding="async" />
+                <img src={m.image} alt={`${m.name}, Ramsbottom's Pub team`} className="team-card-image" loading="lazy" decoding="async" />
               </div>
               <div className="team-card-info">
                 <h3 className="team-card-name">{m.name}</h3>
@@ -421,7 +423,7 @@ function App() {
                     onClick={() => setLightbox({ collectionIndex, imageIndex })}
                     aria-label={`Open ${collection.title} photo ${imageIndex + 1}`}
                   >
-                    <img src={src} alt={`${collection.title} ${imageIndex + 1}`} loading="lazy" decoding="async" />
+                    <img src={src} alt={`${collection.title}, Portlaoise: photo ${imageIndex + 1}`} loading="lazy" decoding="async" />
                     <span className="gallery-item-overlay">
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                         <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
@@ -441,7 +443,7 @@ function App() {
           <div className="lightbox" onClick={() => setLightbox(null)}>
             <button className="lightbox-close" onClick={() => setLightbox(null)}>✕</button>
             <button className="lightbox-prev" onClick={showPreviousImage}>‹</button>
-            <img src={activeImage} alt={`${activeCollection.title} ${lightbox.imageIndex + 1}`} onClick={(e) => e.stopPropagation()} />
+            <img src={activeImage} alt={`${activeCollection.title}, Portlaoise: photo ${lightbox.imageIndex + 1}`} onClick={(e) => e.stopPropagation()} />
             <button className="lightbox-next" onClick={showNextImage}>›</button>
           </div>
         )}
@@ -559,6 +561,7 @@ function App() {
                   <div>
                     <strong>Find Us</strong>
                     <p>101 Main St, Portlaoise, Co. Laois</p>
+                    <p><a href="tel:+353578678216" className="contact-map-phone">(057) 867 8216</a></p>
                   </div>
                 </div>
                 <a
